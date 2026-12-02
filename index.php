@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -15,7 +16,7 @@
 			<ul class="nav-links">
 				<li><a href="#hero">Launchpad</a></li>
 				<li><a href="#courses">Missions</a></li>
-				<li><a href="#explore">Explore</a></li>
+				<li><a href="explore.php">Explore</a></li>
 				<li><a href="#video">Watch</a></li>
 			</ul>
 			<a href="login.html" class="btn">Board Ship</a>
@@ -30,83 +31,107 @@
 					<p>Every course, tutorial and study guide you need, mapped
 					out like a flight plan so you always know your next move.
 					</p>
-					<a href="#courses" class="btn">Browse courses</a>
+					<a href="#courses" class="btn">Launch</a>
 				</div>
 			</div>
 		</section>
+		<?php
+		require_once 'functions.php';
+		
+		$courses = [
+			[
+				"id" => 1,
+				"title" => "Solar System 101",
+				"description" => "Tour the sun, eight planets and their moons.",
+				"img" => "assets/images/solar-system.jpg",
+				"alt" => "The sun and eight planets orbiting it",
+				"btnText" => "Start here",
+				"category" => ["level" => "Beginner", "length" => "4 weeks"]
+			],
+			[
+				"id" => 2,
+				"title" => "Rockets and Spaceflight",
+				"description" => "From launch to orbit, how we leave Earth.",
+				"img" => "assets/images/rocket.jpg",
+				"alt" => "A space shuttle on the launch pad",
+				"btnText" => "Open",
+				"category" => ["level" => "Intermediate", "length" => "3 weeks"]
+			],
+			[
+				"id" => 3,
+				"title" => "Stars and Galaxies",
+				"description" => "How stars are born, live and die.",
+				"img" => "assets/images/galaxy.jpg",
+				"alt" => "The Milky Way glowing across a starry sky",
+				"btnText" => "Open",
+				"category" => ["level" => "Intermediate", "length" => "5 weeks"]
+			],
+			[
+				"id" => 4,
+				"title" => "Stargazing Basics",
+				"description" => "Find planets and constellations by eye.",
+				"img" => "assets/images/gazing.jpg",
+				"alt" => "A constellation outlined against the night sky",
+				"btnText" => "Open",
+				"category" => ["level" => "Beginner", "length" => "2 weeks"]
+			]
+		];
+
+		$beginnerCourses = getCoursesByLevel($courses, "Beginner");
+		$courseSummaries = getCourseSummaries($courses);
+		$totalWeeks = getTotalWeeks($courses);
+		?>
+
 		<section class="courses container" id="courses">
 			<h2>Choose your mission</h2>
 			<div class="card-list">
-				<div class="card">
-					<img src="assets/images/solar-system.jpg">
-					<div class="card-text">
-						<h3>Solar System 101</h3>
-						<p>Tour the sun, eight planets and their moons.</p>
-						<button class="btn">Start here</button>
-					</div>
-				</div>
-				<div class="card">
-					<img src="assets/images/rocket.jpg">
-					<div class="card-text">
-						<h3>Rockets and Spaceflight</h3>
-						<p>From launch to orbit, how we leave Earth.</p>
-						<button class="btn">Open</button>
-					</div>
-				</div>
-				<div class="card">
-					<img src="assets/images/galaxy.jpg">
-					<div class="card-text">
-						<h3>Stars and Galaxies</h3>
-						<p>How stars are born, live and die.</p>
-						<button class="btn">Open</button>
-					</div>
-				</div>
-				<div class="card">
-					<img src="assets/images/gazing.jpg">
-					<div class="card-text">
-						<h3>Stargazing Basics</h3>
-						<p>Find planets and constellations by eye.</p>
-						<button class="btn">Open</button>
-					</div>
-				</div>
+				<?php
+				foreach ($courses as $course) {
+					echo '
+						<article class="card">
+							<img src="' . $course["img"] . '" alt="' . $course["alt"] . '">
+							<div class="card-text">
+								<h3>' . $course["title"] . '</h3>
+								<p>' . $course["description"] . '</p>
+								<button class="btn">' . $course["btnText"] . '</button>
+							</div>
+						</article>
+					';
+				}
+				?>
 			</div>
 		</section>
-		<section class="container" id="explore">
-			<div class="explore-text">
-				<h2>Explore the Universe</h2>
-				<p>Planets, moons, stars, galaxies and more. Pick a topic to start exploring.</p>
+
+		<section class="container" id="beginner">
+			<h2>Beginner missions</h2>
+
+			<div class="card-list">
+				<?php
+				foreach ($beginnerCourses as $course) {
+					echo '
+						<article class="card">
+							<img src="' . $course["img"] . '" alt="' . $course["alt"] . '">
+							<div class="card-text">
+								<h3>' . $course["title"] . '</h3>
+								<p>' . $course["description"] . '</p>
+								<button class="btn">' . $course["btnText"] . '</button>
+							</div>
+						</article>
+					';
+				}
+				?>
 			</div>
-			<div class="topic-grid">
-				<a href="#" class="topic">
-					<img src="assets/images/planets.jpg" alt="">
-					<h3>Planets</h3>
-					<p>The eight worlds of our solar system.</p>
-				</a>
-				<a href="#" class="topic">
-					<img src="assets/images/moons.jpg" alt="">
-					<h3>Moons</h3>
-					<p>Natural satellites, from Luna to Europa.</p>
-				</a>
-				<a href="#" class="topic">
-					<img src="assets/images/stars.jpg" alt="">
-					<h3>Stars</h3>
-					<p>How they form, shine and fade.</p>
-				</a>
-				<a href="#" class="topic">
-					<img src="assets/images/galaxies.jpg" alt="">
-					<h3>Galaxies</h3>
-					<p>Billions of stars bound by gravity.</p>
-				</a>
-				<a href="#" class="topic">
-					<img src="assets/images/black-holes.jpg" alt="">
-					<h3>Black Holes</h3>
-					<p>Where gravity is so strong light can't escape.</p>
-				</a>
-				<a href="#" class="topic">
-					<img src="assets/images/comets.jpg" alt="">
-					<h3>Comets and Asteroids</h3>
-					<p>Icy and rocky leftovers from the early solar system.</p>
-				</a>
+
+			<div class="panel glance">
+				<h3>Course at a glance</h3>
+				<ul class="glance-list">
+					<?php
+					foreach ($courseSummaries as $summary) {
+						echo '<li>' . $summary . '</li>';
+					}
+					?>
+				</ul>
+				<p class="total-stat">Total flight time: <strong><?php echo formatDuration($totalWeeks); ?></strong></p>
 			</div>
 		</section>
 		<section class="container" id="video">
@@ -167,7 +192,7 @@
 	            <ul>
 	                <li><a href="#hero">Launchpad</a></li>
 	                <li><a href="#courses">Missions</a></li>
-	                <li><a href="#explore">Explore</a></li>
+	                <li><a href="explore.php">Explore</a></li>
 	            </ul>
 	        </nav>
 	        <nav class="footer-nav" aria-label="Ground control">
