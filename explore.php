@@ -64,13 +64,13 @@ $topics = [
 			<div class="topic-grid">
 				<?php
 				foreach ($topics as $topic) {
-					echo '
-						<a href="#" class="topic">
-							<img src="' . $topic["img"] . '" alt="">
-							<h3>' . $topic["title"] . '</h3>
-							<p>' . $topic["description"] . '</p>
+					echo "
+						<a href='#' class='topic'>
+							<img src='{$topic['img']}' alt=''>
+							<h3>{$topic['title']}</h3>
+							<p>{$topic['description']}</p>
 						</a>
-					';
+					";
 				}
 				?>
 			</div>

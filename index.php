@@ -87,16 +87,16 @@
 			<div class="card-list">
 				<?php
 				foreach ($courses as $course) {
-					echo '
-						<article class="card">
-							<img src="' . $course["img"] . '" alt="' . $course["alt"] . '">
-							<div class="card-text">
-								<h3>' . $course["title"] . '</h3>
-								<p>' . $course["description"] . '</p>
-								<button class="btn">' . $course["btnText"] . '</button>
+					echo "
+						<article class='card'>
+							<img src='{$course['img']}' alt='{$course['alt']}'>
+							<div class='card-text'>
+								<h3>{$course['title']}</h3>
+								<p>{$course['description']}</p>
+								<button class='btn'>{$course['btnText']}</button>
 							</div>
 						</article>
-					';
+					";
 				}
 				?>
 			</div>
@@ -108,16 +108,16 @@
 			<div class="card-list">
 				<?php
 				foreach ($beginnerCourses as $course) {
-					echo '
-						<article class="card">
-							<img src="' . $course["img"] . '" alt="' . $course["alt"] . '">
-							<div class="card-text">
-								<h3>' . $course["title"] . '</h3>
-								<p>' . $course["description"] . '</p>
-								<button class="btn">' . $course["btnText"] . '</button>
+					echo "
+						<article class='card'>
+							<img src='{$course['img']}' alt='{$course['alt']}'>
+							<div class='card-text'>
+								<h3>{$course['title']}</h3>
+								<p>{$course['description']}</p>
+								<button class='btn'>{$course['btnText']}</button>
 							</div>
 						</article>
-					';
+					";
 				}
 				?>
 			</div>
@@ -127,7 +127,7 @@
 				<ul class="glance-list">
 					<?php
 					foreach ($courseSummaries as $summary) {
-						echo '<li>' . $summary . '</li>';
+						echo "<li>{$summary}</li>";
 					}
 					?>
 				</ul>
